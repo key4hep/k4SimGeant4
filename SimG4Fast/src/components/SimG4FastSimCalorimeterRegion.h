@@ -51,7 +51,7 @@ public:
 
 private:
   /// Pointer to a parametrisation tool, to retrieve calorimeter parametrisation
-  ToolHandle<ISimG4GflashTool> m_parametrisationTool{"SimG4GflashHomo", this, true};
+  ToolHandle<ISimG4GflashTool> m_parametrisationTool{"SimG4GflashHomoCalo", this, true};
   /// Envelopes that are used in a parametric simulation
   /// deleted by the G4RegionStore
   std::vector<G4Region*> m_g4regions;
@@ -70,10 +70,10 @@ private:
   Gaudi::Property<double> m_minTriggerEnergy{this, "minEnergy", 0.1 * Gaudi::Units::GeV,
                                              "minimum energy of the electron (positron) that triggers the model"};
   /// maximum energy of the electron (positron) that triggers the model
-  Gaudi::Property<double> m_maxTriggerEnergy{this, "minEnergy", 10 * Gaudi::Units::TeV,
+  Gaudi::Property<double> m_maxTriggerEnergy{this, "maxEnergy", 10 * Gaudi::Units::TeV,
                                              "maximum energy of the electron (positron) that triggers the model"};
   /// threshold below which the electrons (positrons) are killed
-  Gaudi::Property<double> m_energyToKill{this, "minEnergy", 0.1 * Gaudi::Units::GeV,
+  Gaudi::Property<double> m_energyToKill{this, "energyToKill", 0.1 * Gaudi::Units::GeV,
                                          "threshold below which the electrons (positrons) are killed"};
 };
 
